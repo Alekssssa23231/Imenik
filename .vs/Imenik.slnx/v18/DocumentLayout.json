@@ -1,0 +1,109 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Praksa\\Imenik\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|e:\\praksa\\imenik\\imenik\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|solutionrelative:imenik\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|e:\\praksa\\imenik\\imenik\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|solutionrelative:imenik\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|e:\\praksa\\imenik\\imenik\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|solutionrelative:imenik\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|e:\\praksa\\imenik\\imenik\\logger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|solutionrelative:imenik\\logger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|e:\\praksa\\imenik\\imenik\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2C9E9786-2AFF-443C-87C8-A883A190469E}|Imenik\\Imenik.csproj|solutionrelative:imenik\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Logger.cs",
+              "DocumentMoniker": "E:\\Praksa\\Imenik\\Imenik\\Logger.cs",
+              "RelativeDocumentMoniker": "Imenik\\Logger.cs",
+              "ToolTip": "E:\\Praksa\\Imenik\\Imenik\\Logger.cs",
+              "RelativeToolTip": "Imenik\\Logger.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T13:15:21.709Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "E:\\Praksa\\Imenik\\Imenik\\Form1.cs",
+              "RelativeDocumentMoniker": "Imenik\\Form1.cs",
+              "ToolTip": "E:\\Praksa\\Imenik\\Imenik\\Form1.cs",
+              "RelativeToolTip": "Imenik\\Form1.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAmwEUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T12:31:44.479Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\Praksa\\Imenik\\Imenik\\Program.cs",
+              "RelativeDocumentMoniker": "Imenik\\Program.cs",
+              "ToolTip": "E:\\Praksa\\Imenik\\Imenik\\Program.cs",
+              "RelativeToolTip": "Imenik\\Program.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB4AAABfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T12:20:33.282Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "E:\\Praksa\\Imenik\\Imenik\\Class1.cs",
+              "RelativeDocumentMoniker": "Imenik\\Class1.cs",
+              "ToolTip": "E:\\Praksa\\Imenik\\Imenik\\Class1.cs",
+              "RelativeToolTip": "Imenik\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T12:16:51.977Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "E:\\Praksa\\Imenik\\Imenik\\Form1.cs",
+              "RelativeDocumentMoniker": "Imenik\\Form1.cs",
+              "ToolTip": "E:\\Praksa\\Imenik\\Imenik\\Form1.cs [Design]",
+              "RelativeToolTip": "Imenik\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T12:07:43.89Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

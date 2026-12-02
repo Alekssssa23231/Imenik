@@ -1,0 +1,10 @@
+E:\Praksa\Imenik\Imenik\bin\Debug\Imenik.exe.config
+E:\Praksa\Imenik\Imenik\bin\Debug\Imenik.exe
+E:\Praksa\Imenik\Imenik\bin\Debug\Imenik.pdb
+E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.csproj.AssemblyReference.cache
+E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.Form1.resources
+E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.Properties.Resources.resources
+E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.csproj.GenerateResource.cache
+E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.csproj.CoreCompileInputs.cache
+E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.exe
+E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.pdb
