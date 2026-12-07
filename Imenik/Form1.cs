@@ -12,36 +12,34 @@ namespace Imenik
 {
     public partial class Form1 : Form
     {
+        private int poslednjaKolona = -1;
+        private bool sortRastuce = true;
+
         public Form1()
         {
             InitializeComponent();
         }
         private void Form1_Load(object sender, EventArgs e)
         {
-            List<clsTest> lista = Program.ProcitajIzFajla();
-            for (int i = 0; i < lista.Count; i++)
-                dgvKorisnik.Rows.Add(i + 1, lista[i].ime, lista[i].prezime, lista[i].mail);     
+            Program.ProcitajIzFajla();
+            dgvKorisnik.AutoGenerateColumns = false;
+            dgvKorisnik.DataSource = Program.korisnici;
+            dgvKorisnik.DataBindingComplete += (s, ev) => OsveziBrojeve();
+            dgvKorisnik.UserDeletedRow += (s, ev) => OsveziBrojeve();
         }
-
-        private List<clsTest> UzmiIzTabele()
+        private void OsveziBrojeve()
         {
-            List<clsTest> lista = new List<clsTest>();
+            int broj = 1;
             foreach (DataGridViewRow row in dgvKorisnik.Rows)
-            {
-                if (row.IsNewRow) continue;
-                string ime = Convert.ToString(row.Cells[1].Value);
-                string prezime = Convert.ToString(row.Cells[2].Value);
-                string mail = Convert.ToString(row.Cells[3].Value);
-                if (ime == "" && prezime == "" && mail == "") continue;
-
-                lista.Add(new clsTest { ime = ime, prezime = prezime, mail = mail });
-            }
-            return lista;
+                if (!row.IsNewRow && row.Visible)
+                    row.Cells[0].Value = broj++;
         }
+
         private void dgvKorisnik_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }
+
         private bool MailJeValidan(string mail)
         {
             mail = mail.Trim();
@@ -53,24 +51,51 @@ namespace Imenik
                 && !mail.EndsWith(".")             // ne završava se tačkom
                 && !mail.Contains(" ");            // bez razmaka
         }
-        private void buttonSacuvaj_Click(object sender, EventArgs e)
 
+        private void buttonSacuvaj_Click(object sender, EventArgs e)
         {
             try
             {
-                List<clsTest> lista = UzmiIzTabele();
-
-                foreach (clsTest k in lista)
+                for (int i = Program.korisnici.Count - 1; i >= 0; i--)
                 {
-                    if (!MailJeValidan(k.mail))
+                    clsTest k = Program.korisnici[i];
+                    if (string.IsNullOrWhiteSpace(k.ime)
+                        && string.IsNullOrWhiteSpace(k.prezime)
+                        && string.IsNullOrWhiteSpace(k.mail)
+                        && string.IsNullOrWhiteSpace(k.telefon))
+                        Program.korisnici.RemoveAt(i);
+                }
+
+                foreach (clsTest k in Program.korisnici)
+                {
+                    string ime = k.ime ?? "";
+                    string prezime = k.prezime ?? "";
+                    string mail = k.mail ?? "";
+
+                  
+                    if (ime.Contains("//") || prezime.Contains("//") || mail.Contains("//") || (k.telefon ?? "").Contains("//"))
                     {
-                        Logger.Upisi(k.ime + " " + k.prezime + " - Nevalidan mail pri čuvanju: " + k.mail);
-                        MessageBox.Show("Nevalidan mail: \"" + k.mail + "\" (korisnik " + k.ime + " " + k.prezime + ").\nMail mora da sadrži @ i domen.");
+                        Logger.Upisi(ime + " " + prezime + " - Polje sadrži separator");
+                        MessageBox.Show("Polja ne smeju da sadrže \"//\" (korisnik " + ime + " " + prezime + ").");
+                        return;
+                    }
+
+                    if (!MailJeValidan(mail))
+                    {
+                        Logger.Upisi(ime + " " + prezime + " - Nevalidan mail pri čuvanju: " + mail);
+                        MessageBox.Show("Nevalidan mail: \"" + mail + "\" (korisnik " + ime + " " + prezime + ").\nMail mora da sadrži @ i domen.");
+                        return;
+                    }
+
+                    if (!TelefonJeValidan(k.telefon))
+                    {
+                        Logger.Upisi(ime + " " + prezime + " - Nevalidan telefon pri čuvanju: " + k.telefon);
+                        MessageBox.Show("Telefon sme da sadrži samo brojeve (korisnik " + ime + " " + prezime + ").");
                         return;
                     }
                 }
 
-                Program.ZapisiStringUFajl(lista);
+                Program.ZapisiStringUFajl();
                 MessageBox.Show("Sačuvano.");
             }
             catch (Exception ex)
@@ -88,7 +113,131 @@ namespace Imenik
                 return;
             }
             DataGridViewRow r = dgvKorisnik.SelectedRows[0];
-            MessageBox.Show(r.Cells[1].Value + " " + r.Cells[2].Value + " " + r.Cells[3].Value);
+            MessageBox.Show(r.Cells[1].Value + " " + r.Cells[2].Value + " " + r.Cells[3].Value + " " + r.Cells[4].Value);
+        }
+
+        private bool TelefonJeValidan(string telefon)
+        {
+            if (string.IsNullOrEmpty(telefon)) return false;
+            foreach (char c in telefon)
+                if (c < '0' || c > '9') return false;
+            return true;
+        }
+        private void dgvKorisnik_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.ColumnIndex == 0) return; // Br se ne sortira
+
+            if (e.ColumnIndex == poslednjaKolona)
+                sortRastuce = !sortRastuce;
+            else
+            {
+                poslednjaKolona = e.ColumnIndex;
+                sortRastuce = true;
+            }
+
+            Func<clsTest, string> kljuc;
+            switch (e.ColumnIndex)
+            {
+                case 1: kljuc = k => k.ime ?? ""; break;
+                case 2: kljuc = k => k.prezime ?? ""; break;
+                case 3: kljuc = k => k.mail ?? ""; break;
+                case 4: kljuc = k => (k.telefon ?? "").PadLeft(30, '0'); break;
+                default: return;
+            }
+
+            List<clsTest> sortirano = sortRastuce
+                ? Program.korisnici.OrderBy(kljuc, StringComparer.CurrentCultureIgnoreCase).ToList()
+                : Program.korisnici.OrderByDescending(kljuc, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+            Program.korisnici.RaiseListChangedEvents = false;
+            Program.korisnici.Clear();
+            foreach (clsTest k in sortirano)
+                Program.korisnici.Add(k);
+            Program.korisnici.RaiseListChangedEvents = true;
+            Program.korisnici.ResetBindings();
+            PrimeniFilter();
+        }
+
+
+        private void dgvKorisnik_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            TextBox tb = e.Control as TextBox;
+            if (tb == null) return;
+
+            tb.KeyPress -= Telefon_KeyPress;
+            if (dgvKorisnik.CurrentCell.ColumnIndex == 4)  
+                tb.KeyPress += Telefon_KeyPress;
+        }
+
+        private void Telefon_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && (e.KeyChar < '0' || e.KeyChar > '9'))
+                e.Handled = true;
+        }
+        private void dgvKorisnik_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            clsTest k = dgvKorisnik.Rows[e.RowIndex].DataBoundItem as clsTest;
+            if (k == null) return;
+
+            string vrednost = Convert.ToString(dgvKorisnik.Rows[e.RowIndex].Cells[e.ColumnIndex].Value);
+            switch (e.ColumnIndex)
+            {
+                case 1: k.ime = vrednost; break;
+                case 2: k.prezime = vrednost; break;
+                case 3: k.mail = vrednost; break;
+                case 4: k.telefon = vrednost; break;
+            }
+
+            if (e.ColumnIndex == 3 && vrednost != "" && !MailJeValidan(vrednost))
+            {
+                Logger.Upisi(k.ime + " " + k.prezime + " - Nevalidan mail pri unosu: " + vrednost);
+                MessageBox.Show("Mail nije validan. Mora da sadrži @ i domen.");
+            }
+
+            if (e.ColumnIndex == 4 && !TelefonJeValidan(vrednost))
+            {
+                Logger.Upisi(k.ime + " " + k.prezime + " - Nevalidan telefon pri unosu: " + vrednost);
+                MessageBox.Show("Telefon sme da sadrži samo brojeve.");
+                k.telefon = "";
+                dgvKorisnik.Rows[e.RowIndex].Cells[4].Value = "";
+            }
+
+            OsveziBrojeve();
+        }
+        private void PrimeniFilter()
+        {
+            string tekst = textBoxPretrazivac.Text.Trim();
+
+            CurrencyManager cm = (CurrencyManager)BindingContext[dgvKorisnik.DataSource];
+            cm.SuspendBinding();
+
+            foreach (DataGridViewRow row in dgvKorisnik.Rows)
+            {
+                if (row.IsNewRow) continue;
+
+                clsTest k = row.DataBoundItem as clsTest;
+                    bool prikazi = tekst == ""
+                    || (k !=null && (
+                       (k.ime ?? "").IndexOf(tekst, StringComparison.CurrentCultureIgnoreCase) >= 0
+                || (k.prezime ?? "").IndexOf(tekst, StringComparison.CurrentCultureIgnoreCase) >= 0
+                || (k.mail ?? "").IndexOf(tekst, StringComparison.CurrentCultureIgnoreCase) >= 0));
+
+                row.Visible = prikazi;
+            }
+
+            cm.ResumeBinding();
+            OsveziBrojeve();
+        }
+
+        private void buttonPretrazi_Click(object sender, EventArgs e)
+        {
+            PrimeniFilter();
+        }
+
+        private void textBoxPretrazivac_TextChanged(object sender, EventArgs e)
+        {
+            PrimeniFilter();
+        }
+
         }
     }
-}

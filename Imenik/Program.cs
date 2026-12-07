@@ -4,40 +4,50 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.ComponentModel;
 
 namespace Imenik
 {
     public static class Program
     {
+        public static BindingList<clsTest> korisnici = new BindingList<clsTest>();
+
         private static readonly string Putanja =
-    Path.Combine(Application.StartupPath, "korisnici.txt");
+             Path.Combine(Application.StartupPath, "korisnici.txt");
 
-    public static void ZapisiStringUFajl(List<clsTest> lista)
-    {
-        using (StreamWriter sw = new StreamWriter(Putanja))
+        public static void ZapisiStringUFajl()
         {
-            foreach (clsTest k in lista)
-                sw.WriteLine(k.ime + "//" + k.prezime + "//" + k.mail);
+            using (StreamWriter sw = new StreamWriter(Putanja))
+            {
+                foreach (clsTest k in korisnici)
+                    sw.WriteLine(k.ime + "//" + k.prezime + "//" + k.mail + "//" + k.telefon);
+            }
         }
-    }
 
-    public static List<clsTest> ProcitajIzFajla()
-    {
-        List<clsTest> rez = new List<clsTest>();
-        if (!File.Exists(Putanja)) return rez;
-
-        foreach (string linija in File.ReadAllLines(Putanja))
+        public static void ProcitajIzFajla()
         {
+            korisnici.Clear();
+            if (!File.Exists(Putanja)) return;
+
+            foreach (string linija in File.ReadAllLines(Putanja))
+            {
                 string[] delovi = linija.Split(new string[] { "//" }, StringSplitOptions.None);
-                if (delovi.Length < 3) continue;
-            rez.Add(new clsTest { ime = delovi[0], prezime = delovi[1], mail = delovi[2] });
+                if (delovi.Length < 3)
+                {
+                    Logger.Upisi("Preskocena pokvarena linija: " + linija);
+                    continue;
+                }
+
+                korisnici.Add(new clsTest
+                {
+                    ime = delovi[0],
+                    prezime = delovi[1],
+                    mail = delovi[2],
+                    telefon = delovi.Length > 3 ? delovi[3] : ""   
+                });
+            }
         }
-        return rez;
-    }
-    
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
+
         [STAThread]
         static void Main()
         {

@@ -11,5 +11,7 @@ namespace Imenik
     public string ime { get; set; }
     public string prezime { get; set; }
     public string mail { get; set; }
+    public string telefon { get; set; }
+
     }
 }
