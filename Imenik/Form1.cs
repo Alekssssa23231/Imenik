@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -14,6 +15,7 @@ namespace Imenik
     {
         private int poslednjaKolona = -1;
         private bool sortRastuce = true;
+        private string prezime;
 
         public Form1()
         {
@@ -51,57 +53,69 @@ namespace Imenik
                 && !mail.EndsWith(".")             // ne završava se tačkom
                 && !mail.Contains(" ");            // bez razmaka
         }
-
-        private void buttonSacuvaj_Click(object sender, EventArgs e)
+        private bool Sacuvaj()
         {
+            dgvKorisnik.EndEdit();
             try
             {
                 for (int i = Program.korisnici.Count - 1; i >= 0; i--)
                 {
                     clsTest k = Program.korisnici[i];
                     if (string.IsNullOrWhiteSpace(k.ime)
-                        && string.IsNullOrWhiteSpace(k.prezime)
-                        && string.IsNullOrWhiteSpace(k.mail)
-                        && string.IsNullOrWhiteSpace(k.telefon))
+               && string.IsNullOrWhiteSpace(k.prezime)
+               && string.IsNullOrWhiteSpace(k.mail)
+               && string.IsNullOrWhiteSpace(k.telefon))
                         Program.korisnici.RemoveAt(i);
                 }
-
                 foreach (clsTest k in Program.korisnici)
                 {
                     string ime = k.ime ?? "";
-                    string prezime = k.prezime ?? "";
+                    string preszime = k.prezime ?? "";
                     string mail = k.mail ?? "";
+                    string telefon = k.telefon ?? "";
 
-                  
-                    if (ime.Contains("//") || prezime.Contains("//") || mail.Contains("//") || (k.telefon ?? "").Contains("//"))
+                    if (ime.Contains("//") || preszime.Contains("//") || mail.Contains("//") || telefon.Contains("//")) 
                     {
                         Logger.Upisi(ime + " " + prezime + " - Polje sadrži separator");
                         MessageBox.Show("Polja ne smeju da sadrže \"//\" (korisnik " + ime + " " + prezime + ").");
-                        return;
+                        return false;
                     }
-
-                    if (!MailJeValidan(mail))
+                    if (!Program.MailJeValidan(mail))
                     {
                         Logger.Upisi(ime + " " + prezime + " - Nevalidan mail pri čuvanju: " + mail);
                         MessageBox.Show("Nevalidan mail: \"" + mail + "\" (korisnik " + ime + " " + prezime + ").\nMail mora da sadrži @ i domen.");
-                        return;
+                        return false;
                     }
 
-                    if (!TelefonJeValidan(k.telefon))
+                    if (!Program.TelefonJeValidan(telefon))
                     {
-                        Logger.Upisi(ime + " " + prezime + " - Nevalidan telefon pri čuvanju: " + k.telefon);
+                        Logger.Upisi(ime + " " + prezime + " - Nevalidan telefon pri čuvanju: " + telefon);
                         MessageBox.Show("Telefon sme da sadrži samo brojeve (korisnik " + ime + " " + prezime + ").");
-                        return;
+                        return false;
                     }
                 }
 
                 Program.ZapisiStringUFajl();
-                MessageBox.Show("Sačuvano.");
+                return true;
             }
             catch (Exception ex)
             {
-                Logger.Upisi("Greška pri čuvanju", ex);
-                MessageBox.Show("Greška pri čuvanju: " + ex.Message);
+                Logger.Upisi("Greška prilikom čuvanja podataka.", ex);
+                MessageBox.Show("Greška prilikom čuvanja podataka: " + ex.Message);
+                return false;
+            }
+        }
+               
+
+
+
+
+
+        private void buttonSacuvaj_Click(object sender, EventArgs e)
+        {
+            {
+                if (Sacuvaj())
+                    MessageBox.Show("Sačuvano.");
             }
         }
 
@@ -135,7 +149,10 @@ namespace Imenik
                 sortRastuce = true;
             }
 
-            Func<clsTest, string> kljuc;
+            Program.Sortiraj(e.ColumnIndex, sortRastuce);
+            PrimeniFilter();
+        
+        Func<clsTest, string> kljuc;
             switch (e.ColumnIndex)
             {
                 case 1: kljuc = k => k.ime ?? ""; break;
@@ -144,20 +161,8 @@ namespace Imenik
                 case 4: kljuc = k => (k.telefon ?? "").PadLeft(30, '0'); break;
                 default: return;
             }
-
-            List<clsTest> sortirano = sortRastuce
-                ? Program.korisnici.OrderBy(kljuc, StringComparer.CurrentCultureIgnoreCase).ToList()
-                : Program.korisnici.OrderByDescending(kljuc, StringComparer.CurrentCultureIgnoreCase).ToList();
-
-            Program.korisnici.RaiseListChangedEvents = false;
-            Program.korisnici.Clear();
-            foreach (clsTest k in sortirano)
-                Program.korisnici.Add(k);
-            Program.korisnici.RaiseListChangedEvents = true;
-            Program.korisnici.ResetBindings();
-            PrimeniFilter();
+ 
         }
-
 
         private void dgvKorisnik_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
         {
@@ -178,6 +183,8 @@ namespace Imenik
         {
             clsTest k = dgvKorisnik.Rows[e.RowIndex].DataBoundItem as clsTest;
             if (k == null) return;
+
+            Program.Izmenjeno = true;
 
             string vrednost = Convert.ToString(dgvKorisnik.Rows[e.RowIndex].Cells[e.ColumnIndex].Value);
             switch (e.ColumnIndex)
@@ -239,5 +246,57 @@ namespace Imenik
             PrimeniFilter();
         }
 
+        private void buttonDodaj_Click(object sender, EventArgs e)
+        {
+            using (FormDodaj f = new FormDodaj())
+            {
+                f.ShowDialog(this);
+            }
+            OsveziBrojeve();
+            PrimeniFilter();
         }
+
+        private void buttonObrisi_Click(object sender, EventArgs e)
+        {
+            if (dgvKorisnik.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Izaberi red koji želiš da obrišeš.");
+                return;
+            }
+
+            clsTest k = dgvKorisnik.SelectedRows[0].DataBoundItem as clsTest;
+            if (k == null) return;
+
+            DialogResult odgovor = MessageBox.Show(
+                "Da li želite da obrišete korisnika " + k.ime + " " + k.prezime + "?",
+                "Brisanje",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (odgovor != DialogResult.Yes) return;
+
+            Program.ObrisiKorisnika(k);
+            OsveziBrojeve();
+        }
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            dgvKorisnik.EndEdit();
+            if (!Program.Izmenjeno) return;
+
+            DialogResult odgovor = MessageBox.Show(
+                "Podaci su izmenjeni. Da li želite da sačuvate promene?",
+                "Potvrda",
+                MessageBoxButtons.YesNoCancel,
+                MessageBoxIcon.Question);
+
+            if (odgovor == DialogResult.Cancel)
+                e.Cancel = true;
+            else if (odgovor == DialogResult.Yes)
+            { 
+                if (!Sacuvaj())
+                    e.Cancel = true;
+            }
+        }
+    }
     }

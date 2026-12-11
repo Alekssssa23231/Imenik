@@ -1,0 +1,11 @@
+E:\Praksa\Imenik\Imenik\bin\Release\Imenik.exe.config
+E:\Praksa\Imenik\Imenik\bin\Release\Imenik.exe
+E:\Praksa\Imenik\Imenik\bin\Release\Imenik.pdb
+E:\Praksa\Imenik\Imenik\obj\Release\Imenik.csproj.AssemblyReference.cache
+E:\Praksa\Imenik\Imenik\obj\Release\Imenik.Form1.resources
+E:\Praksa\Imenik\Imenik\obj\Release\Imenik.Properties.Resources.resources
+E:\Praksa\Imenik\Imenik\obj\Release\Imenik.csproj.GenerateResource.cache
+E:\Praksa\Imenik\Imenik\obj\Release\Imenik.csproj.CoreCompileInputs.cache
+E:\Praksa\Imenik\Imenik\obj\Release\Imenik.exe
+E:\Praksa\Imenik\Imenik\obj\Release\Imenik.pdb
+E:\Praksa\Imenik\Imenik\obj\Release\Imenik.FormDodaj.resources

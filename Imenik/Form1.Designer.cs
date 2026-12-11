@@ -44,6 +44,8 @@ namespace Imenik
             this.flowLayoutPanelGore = new System.Windows.Forms.FlowLayoutPanel();
             this.textBoxPretrazivac = new System.Windows.Forms.TextBox();
             this.buttonPretrazi = new System.Windows.Forms.Button();
+            this.buttonDodaj = new System.Windows.Forms.Button();
+            this.buttonObrisi = new System.Windows.Forms.Button();
             this.panelDole.SuspendLayout();
             this.panelGore.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKorisnik)).BeginInit();
@@ -52,6 +54,8 @@ namespace Imenik
             // 
             // panelDole
             // 
+            this.panelDole.Controls.Add(this.buttonObrisi);
+            this.panelDole.Controls.Add(this.buttonDodaj);
             this.panelDole.Controls.Add(this.buttonOdabrani);
             this.panelDole.Controls.Add(this.buttonSacuvaj);
             this.panelDole.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -92,6 +96,8 @@ namespace Imenik
             // 
             // dgvKorisnik
             // 
+            this.dgvKorisnik.AllowUserToAddRows = false;
+            this.dgvKorisnik.AllowUserToDeleteRows = false;
             this.dgvKorisnik.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvKorisnik.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colBr,
@@ -174,6 +180,26 @@ namespace Imenik
             this.buttonPretrazi.UseVisualStyleBackColor = true;
             this.buttonPretrazi.Click += new System.EventHandler(this.buttonPretrazi_Click);
             // 
+            // buttonDodaj
+            // 
+            this.buttonDodaj.Location = new System.Drawing.Point(12, 25);
+            this.buttonDodaj.Name = "buttonDodaj";
+            this.buttonDodaj.Size = new System.Drawing.Size(156, 23);
+            this.buttonDodaj.TabIndex = 2;
+            this.buttonDodaj.Text = "Dodaj Korisnika";
+            this.buttonDodaj.UseVisualStyleBackColor = true;
+            this.buttonDodaj.Click += new System.EventHandler(this.buttonDodaj_Click);
+            // 
+            // buttonObrisi
+            // 
+            this.buttonObrisi.Location = new System.Drawing.Point(201, 25);
+            this.buttonObrisi.Name = "buttonObrisi";
+            this.buttonObrisi.Size = new System.Drawing.Size(156, 23);
+            this.buttonObrisi.TabIndex = 3;
+            this.buttonObrisi.Text = "Obrisi Korisnika";
+            this.buttonObrisi.UseVisualStyleBackColor = true;
+            this.buttonObrisi.Click += new System.EventHandler(this.buttonObrisi_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -183,6 +209,7 @@ namespace Imenik
             this.Controls.Add(this.panelDole);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
             this.Load += new System.EventHandler(this.Form1_Load);
             this.panelDole.ResumeLayout(false);
             this.panelGore.ResumeLayout(false);
@@ -209,6 +236,8 @@ namespace Imenik
         private FlowLayoutPanel flowLayoutPanelGore;
         private TextBox textBoxPretrazivac;
         private Button buttonPretrazi;
+        private Button buttonObrisi;
+        private Button buttonDodaj;
     }
 }
 

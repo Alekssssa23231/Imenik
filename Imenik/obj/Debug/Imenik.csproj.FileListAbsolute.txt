@@ -8,3 +8,4 @@ E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.csproj.GenerateResource.cache
 E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.csproj.CoreCompileInputs.cache
 E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.exe
 E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.pdb
+E:\Praksa\Imenik\Imenik\obj\Debug\Imenik.FormDodaj.resources
